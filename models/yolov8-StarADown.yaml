@@ -1,7 +1,7 @@
 # Ultralytics YOLO, AGPL-3.0 license
 # DCMI-YOLO paper (IEEE Access, under review): Table 3 row 3 (in-house) / Table 4 row 3 (iWildCam)
 # + Star-ADown at the six stride-2 positions after the stem: 4 in the backbone, 2 in the bottom-up path (Section III-B).
-# Expected model.info() at nc=17, 640x640: 2.67 M parameters, 7.5 GFLOPs (Table 3).
+# Expected model.info() at nc=17, 640x640: 2.65 M parameters, 7.5 GFLOPs (Table 3).
 # For the iWildCam subset, nc is taken from data/iwildcam.yaml (nc=8).
 
 nc: 17

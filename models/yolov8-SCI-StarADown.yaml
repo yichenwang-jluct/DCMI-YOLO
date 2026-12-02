@@ -1,7 +1,7 @@
 # Ultralytics YOLO, AGPL-3.0 license
 # DCMI-YOLO paper (IEEE Access, under review): Table 3 row 6 (in-house) / Table 4 row 6 (iWildCam)
 # SCI-Gamma + Star-ADown, the two-module core of DCMI-YOLO.
-# Expected model.info() at nc=17, 640x640: 2.79 M parameters, 7.7 GFLOPs (Table 3).
+# Expected model.info() at nc=17, 640x640: 2.66 M parameters, 7.7 GFLOPs (Table 3).
 # For the iWildCam subset, nc is taken from data/iwildcam.yaml (nc=8).
 
 nc: 17

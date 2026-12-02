@@ -32,6 +32,32 @@ HYP = dict(
 )
 
 
+EXTRA_LAYERS = ("SCIGamma", "MultiSEAM")
+
+
+def load_coco_pretrained(model, weights: str) -> tuple[int, int]:
+    from ultralytics.nn.tasks import attempt_load_one_weight
+    from ultralytics.utils import LOGGER
+    from ultralytics.utils.torch_utils import intersect_dicts
+
+    src, ckpt = attempt_load_one_weight(weights)
+    dst = model.model
+    keep = [i for i, m in enumerate(dst.model) if type(m).__name__ not in EXTRA_LAYERS]
+    if len(keep) != len(src.model):
+        raise RuntimeError(f"{len(keep)} layers remain after skipping {EXTRA_LAYERS}, "
+                           f"but {weights} has {len(src.model)}; the config does not follow YOLOv8n's layer order")
+    remap = {}
+    for k, v in src.float().state_dict().items():
+        _, j, rest = k.split(".", 2)
+        remap[f"model.{keep[int(j)]}.{rest}"] = v
+    dst_sd = dst.state_dict()
+    csd = intersect_dicts(remap, dst_sd)
+    dst.load_state_dict(csd, strict=False)
+    model.ckpt = ckpt
+    LOGGER.info(f"Transferred {len(csd)}/{len(dst_sd)} items from {weights} (layer-aligned, Section IV-A2)")
+    return len(csd), len(dst_sd)
+
+
 def add_dfciou_callback(model, epochs: int):
     """
     DF-CIoU's interval (Section III-D) narrows with the epoch, which Ultralytics does
@@ -64,7 +90,7 @@ def main() -> int:
 
     model = YOLO(a.cfg)
     if a.weights:
-        model.load(a.weights)                        # transfer matching COCO-pretrained weights
+        load_coco_pretrained(model, a.weights)
     if not a.no_dfciou:
         add_dfciou_callback(model, a.epochs)
 

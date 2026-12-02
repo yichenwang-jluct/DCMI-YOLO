@@ -1,7 +1,7 @@
 # Ultralytics YOLO, AGPL-3.0 license
 # DCMI-YOLO paper (IEEE Access, under review): Table 3 row 4 (in-house) / Table 4 row 4 (iWildCam)
 # + MultiSEAM at P3/P4/P5 with the P4/P5 outputs narrowed to 64 channels; trained with Repulsion Loss (Section III-C).
-# Expected model.info() at nc=17, 640x640: 3.21 M parameters, 7.3 GFLOPs (Table 3).
+# Expected model.info() at nc=17, 640x640: 3.18 M parameters, 7.3 GFLOPs (Table 3).
 # For the iWildCam subset, nc is taken from data/iwildcam.yaml (nc=8).
 
 nc: 17
